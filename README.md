@@ -56,7 +56,7 @@ Omit the alias for a generated code. Status 409 indicates a conflict and 429 ind
 
 ## Hosting
 
-Push these files at the repository root. The included render.yaml configures a free Docker web service. Use a separate PostgreSQL database and set DB_URL (a JDBC URL such as jdbc:postgresql://HOST:5432/DATABASE?sslmode=require), DB_USER and DB_PASSWORD privately in the hosting dashboard. Never commit secrets. Use an empty dedicated database with table creation rights. Leave REDIS_HOST unset for the container's loopback-only Redis cache. Compose sets it to the internal cache service.
+Push these files at the repository root. The included render.yaml provisions a free Docker web service and a private free PostgreSQL database via a Render Blueprint. Render provides DATABASE_URL automatically. Free Render databases expire in 30 days. For longer-term hosting use a persistent PostgreSQL provider, unset DATABASE_URL and set DB_URL (a JDBC URL such as jdbc:postgresql://HOST:5432/DATABASE?sslmode=require), DB_USER and DB_PASSWORD privately in the hosting dashboard. Never commit secrets. Use an empty dedicated database with table creation rights. Leave REDIS_HOST unset for the container's loopback-only Redis cache. Compose sets it to the internal cache service.
 
 ## Scope
 

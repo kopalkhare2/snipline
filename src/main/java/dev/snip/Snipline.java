@@ -16,7 +16,20 @@ import jakarta.annotation.PreDestroy;
 @SpringBootApplication
 @RestController
 public class Snipline {
-    public static void main(String[] args) { SpringApplication.run(Snipline.class,args); }
+    public static void main(String[] args) {
+        String url = System.getenv("DATABASE_URL");
+        if (url != null && !url.isBlank()) {
+            URI dbUri = URI.create(url);
+            String[] auth = dbUri.getUserInfo().split(":", 2);
+            String port = dbUri.getPort() < 0 ? "" : ":" + dbUri.getPort();
+            String query = dbUri.getRawQuery() == null ? "" : "?" + dbUri.getRawQuery();
+            System.setProperty("spring.datasource.url", "jdbc:postgresql://" + dbUri.getHost()
+                    + port + dbUri.getRawPath() + query);
+            System.setProperty("spring.datasource.username", auth[0]);
+            System.setProperty("spring.datasource.password", auth[1]);
+        }
+        SpringApplication.run(Snipline.class,args);
+    }
     private final JdbcTemplate db;
     private final ThreadPoolExecutor analytics = new ThreadPoolExecutor(2,4,20,TimeUnit.SECONDS,
             new ArrayBlockingQueue<>(512),new ThreadPoolExecutor.CallerRunsPolicy());
